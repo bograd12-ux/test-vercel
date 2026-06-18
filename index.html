@@ -1,1 +1,128 @@
-﻿<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><title>בדיקת Vercel</title><style>body{font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;background:#000;color:#fff;}h1{font-size:3rem;}p{color:#888;}</style></head><body><div><h1>זה עובד!</h1><p>הפרויקט הועלה בהצלחה ל-Vercel</p><p style="color:#ff6b9d;font-size:1.5rem;margin-top:1rem;">שריתי בוגרד אני אוהב אותך</p></div></body></html>
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>לשריתי</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1a0010, #3d0030, #1a0010);
+      overflow: hidden;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,150,180,0.3);
+      border-radius: 24px;
+      padding: 3rem 3.5rem;
+      max-width: 540px;
+      width: 90%;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 60px rgba(255, 80, 130, 0.2);
+    }
+
+    .big-heart {
+      font-size: 4rem;
+      animation: pulse 1.4s ease-in-out infinite;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.15); }
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ff6b9d;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .message {
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: #ffe0ea;
+      line-height: 2;
+    }
+
+    .signature {
+      margin-top: 2rem;
+      font-size: 1rem;
+      color: #ff9dbf;
+      font-weight: 400;
+    }
+
+    .hearts-row {
+      margin-top: 1.5rem;
+      font-size: 1.6rem;
+      letter-spacing: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <div class="card">
+    <span class="big-heart">💖</span>
+    <h1>שריתי בוגרד היקרה שלי</h1>
+    <p class="message">
+      אני אוהב אותך מאד מאד<br>
+      וחושב עלייך כל הזמן
+    </p>
+    <p class="signature">— מבנימין החמוד שלך 🌹</p>
+    <div class="hearts-row">💕 💗 💓 💞 💕</div>
+  </div>
+
+  <script>
+    const bg = document.getElementById('heartsBg');
+    const emojis = ['💖','💗','💕','💓','💞','🌸','✨','💝'];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('span');
+      el.className = 'heart-float';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (6 + Math.random() * 8) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      el.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+      bg.appendChild(el);
+    }
+  </script>
+</body>
+</html>
